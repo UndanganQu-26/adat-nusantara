@@ -8,14 +8,78 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <!-- Opening scene: Gunungan diprioritaskan, disusul asset panggung Hero. -->
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Pavilion Cutout.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Dedaunan Kiri.webp" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Dedaunan Kanan.webp" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Wayang Hero Puppet.webp" />
+  <script id="loader-boot">
+    document.documentElement.classList.add('loader-lock');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  </script>
+  <style id="loader-critical">
+    html.loader-lock, html.loader-lock body { overflow: hidden !important; }
+    /* Hero tetap dirender di balik tirai Gunungan agar transisi tidak melompat. */
+    html.loader-lock body > *:not(#loader):not(script):not(style):not(svg):not(.hero) { visibility: hidden !important; }
+    html.loader-lock .hero-content > *,
+    html.loader-lock .hero-ticker,
+    html.loader-lock .scroll-indicator { visibility: hidden !important; animation-play-state: paused !important; }
+    #loader { position: fixed; inset: 0; z-index: 99999; background: transparent; }
+  </style>
+  <link rel="stylesheet" href="css/style.css?v=21" />
 </head>
 <body>
 
+  <!-- JAVANESE SVG SPRITE -->
+  <svg class="jv-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="jvGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F8E9B8"/>
+        <stop offset=".45" stop-color="#D4AF37"/>
+        <stop offset="1" stop-color="#8B5E14"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="jv-bird" viewBox="0 0 40 20">
+      <path d="M2 12 Q10 2 20 11 Q30 2 38 12" fill="none" stroke="url(#jvGold)" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
   <!-- LOADER -->
-  <div id="loader">
-    <div class="loader-heart"><i class="fas fa-henna"></i></div>
-    <div class="loader-text">Pernikahan Adat</div>
+  <div id="loader" aria-hidden="true">
+    <div class="ls-stage">
+      <!-- Dua Gunungan sebagai tirai adat yang menyilang menutup panggung -->
+      <div class="ls-curtain ls-curtain--left">
+        <div class="ls-curtain__lean">
+          <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+        </div>
+      </div>
+      <div class="ls-curtain ls-curtain--right">
+        <div class="ls-curtain__lean">
+          <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+
+    <div class="ls-titles">
+      <p class="ls-sugeng">Sugeng Rawuh</p>
+      <p class="ls-kicker">The Wedding Of</p>
+      <h1 class="ls-names">Ahmad <span class="ls-amp">&amp;</span> Aisyah</h1>
+      <div class="ls-divider">
+        <span></span>
+        <svg viewBox="0 0 24 32" aria-hidden="true">
+          <path d="M12 1 C14 7 17 10 20 13 C23 17 23 22 20 26 C18 29 15 31 12 31 C9 31 6 29 4 26 C1 22 1 17 4 13 C7 10 10 7 12 1 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M12 8 L12 26 M12 16 L8 12 M12 16 L16 12 M12 21 L9 18 M12 21 L15 18" stroke="currentColor" stroke-width=".9"/>
+        </svg>
+        <span></span>
+      </div>
+      <p class="ls-sub">Pernikahan Adat Jawa</p>
+      <p class="ls-date">01 · 01 · 2027</p>
+    </div>
   </div>
 
   <!-- MUSIC CONTROL -->
@@ -23,37 +87,155 @@
     <i class="fas fa-music"></i>
   </div>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <div class="nav-logo">J & D</div>
-      <div class="nav-toggle" id="navToggle">
-        <span></span><span></span><span></span>
-      </div>
-      <div class="nav-menu" id="navMenu"><button type="button" class="nav-close" id="navClose" aria-label="Tutup menu"><i class="fas fa-times"></i></button>
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#couple" class="nav-link">Mempelai</a>
-        <a href="#story" class="nav-link">Cerita</a>
-        <a href="#events" class="nav-link">Acara</a>
-        <a href="#gallery" class="nav-link">Galeri</a>
-        <a href="#rsvp" class="nav-link">RSVP</a>
-        <a href="#wishes" class="nav-link">Ucapan</a>
-      </div>
-    </div>
-  </nav>
-
   <!-- HERO -->
   <section class="hero" id="home">
+    <div class="hero-ticker hero-ticker--top" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-ticker hero-ticker--bottom" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+          <span class="ticker-item">THE WEDDING OF &nbsp; AHMAD &amp; AISYAH</span>
+        </div>
+      </div>
+    </div>
     <div class="petals-container" id="petals"></div>
     <div class="hero-pattern"></div>
     <div class="hero-overlay"></div>
+    <div class="hero-javanese" aria-hidden="true">
+      <div class="hj-batik"></div>
+      <div class="hj-sun"></div>
+      <div class="hj-ground"></div>
+      <!-- Joglo: latar arsitektur pendopo, satu-satunya focal point. -->
+      <div class="hj-joglo">
+        <img src="assets/images/Ornate Javanese Pavilion Cutout.webp" alt="" width="1774" height="887" loading="eager" decoding="async" fetchpriority="high" />
+      </div>
+
+      <!-- Gunungan: ornamen samping panggung, berbeda fase dengan tirai pembuka. -->
+      <div class="hj-gunung hj-gunung--left">
+        <div class="hj-reveal">
+          <div class="hj-gunung__sway">
+            <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </div>
+      <div class="hj-gunung hj-gunung--right">
+        <div class="hj-reveal">
+          <div class="hj-gunung__sway">
+            <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Janur: dua file berbeda, masing-masing sesuai sisi. Tidak ada mirrored asset. -->
+      <div class="hj-janur hj-janur--left">
+        <div class="hj-reveal">
+          <div class="hj-sway">
+            <img src="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+      <div class="hj-janur hj-janur--right">
+        <div class="hj-reveal">
+          <div class="hj-sway">
+            <img src="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Wayang: foreground menghadap ke tengah panggung. -->
+      <div class="hj-wayang hj-wayang--left">
+        <div class="hj-reveal">
+          <div class="hj-sway">
+            <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+      <div class="hj-wayang hj-wayang--right">
+        <div class="hj-reveal">
+          <div class="hj-sway">
+            <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedaunan asli sebagai bingkai panggung: wrapper luar = ranting, wrapper dalam = daun. -->
+      <div class="hj-dedaun hj-dedaun--left">
+        <div class="hj-reveal">
+          <div class="hj-dedaun__sway">
+            <div class="hj-dedaun__leaf">
+              <img src="assets/images/Dedaunan Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hj-dedaun hj-dedaun--right">
+        <div class="hj-reveal">
+          <div class="hj-dedaun__sway">
+            <div class="hj-dedaun__leaf">
+              <img src="assets/images/Dedaunan Kanan.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hj-birds">
+        <span class="hj-bird" style="--y:17%;--s:34px;--d:24s;--dl:-4s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+        <span class="hj-bird" style="--y:23%;--s:23px;--d:29s;--dl:-15s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+        <span class="hj-bird" style="--y:13%;--s:18px;--d:33s;--dl:-24s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+      </div>
+      <div class="hj-fireflies">
+        <i style="--x:12%;--y:62%;--s:3px;--d:5.4s;--dl:-1.2s;--dx:14px;--dy:-18px"></i>
+        <i style="--x:24%;--y:48%;--s:2px;--d:6.2s;--dl:-3.4s;--dx:-10px;--dy:12px"></i>
+        <i style="--x:36%;--y:72%;--s:2.5px;--d:4.9s;--dl:-.6s;--dx:12px;--dy:-14px"></i>
+        <i style="--x:64%;--y:58%;--s:2px;--d:5.8s;--dl:-2.2s;--dx:-12px;--dy:-16px"></i>
+        <i style="--x:76%;--y:74%;--s:3px;--d:6.5s;--dl:-4.1s;--dx:10px;--dy:14px"></i>
+        <i style="--x:88%;--y:52%;--s:2px;--d:5.2s;--dl:-1.8s;--dx:-14px;--dy:10px"></i>
+      </div>
+      <div class="hj-dust">
+        <i style="--x:9%;--s:3px;--d:15s;--dl:-3s;--dx:5vw;--rz:220deg"></i>
+        <i style="--x:23%;--s:2px;--d:18s;--dl:-8s;--dx:-3vw;--rz:-180deg"></i>
+        <i style="--x:37%;--s:4px;--d:13s;--dl:-5s;--dx:4vw;--rz:260deg"></i>
+        <i style="--x:52%;--s:2px;--d:17s;--dl:-11s;--dx:-5vw;--rz:-240deg"></i>
+        <i style="--x:67%;--s:3px;--d:14s;--dl:-2s;--dx:3vw;--rz:200deg"></i>
+        <i style="--x:82%;--s:2px;--d:19s;--dl:-9s;--dx:-4vw;--rz:-260deg"></i>
+        <i style="--x:93%;--s:3px;--d:16s;--dl:-6s;--dx:5vw;--rz:240deg"></i>
+      </div>
+      <div class="hj-motifs">
+        <i style="--x:20%;--y:34%;--s:9px;--d:7s;--dl:-2s"></i>
+        <i style="--x:78%;--y:30%;--s:7px;--d:8s;--dl:-5s"></i>
+        <i style="--x:68%;--y:64%;--s:6px;--d:6.5s;--dl:-1s"></i>
+        <i style="--x:30%;--y:72%;--s:8px;--d:7.5s;--dl:-4s"></i>
+      </div>
+      <div class="hj-corner hj-corner--tl"></div>
+      <div class="hj-corner hj-corner--tr"></div>
+      <div class="hj-corner hj-corner--bl"></div>
+      <div class="hj-corner hj-corner--br"></div>
+    </div>
+
     <div class="hero-content">
-      <div class="hero-greeting">Pernikahan Adat Nusantara</div>
+      <div class="hero-kicker">The Wedding Of</div>
+      <div class="hero-greeting">Sugeng Rawuh · Pernikahan Adat Jawa</div>
       <h1 class="hero-title">Ahmad <span class="hero-amp">&amp;</span> Aisyah</h1>
       <div class="hero-date">01 · 01 · 2027</div>
       <div class="hero-divider">
         <span class="hero-divider-line"></span>
-        <span class="hero-divider-icon">♦</span>
+        <span class="hero-divider-icon">
+          <svg viewBox="0 0 24 32" fill="none" aria-hidden="true">
+            <path d="M12 1 C 14 7 17 10 20 13 C 23 17 23 22 20 26 C 18 29 15 31 12 31 C 9 31 6 29 4 26 C 1 22 1 17 4 13 C 7 10 10 7 12 1 Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M12 8 L12 26 M12 16 L8 12 M12 16 L16 12 M12 21 L9 18 M12 21 L15 18" stroke="currentColor" stroke-width=".9"/>
+          </svg>
+        </span>
         <span class="hero-divider-line"></span>
       </div>
       <div class="hero-sub">Kepada Yth. Bapak/Ibu/Saudara/i</div>
@@ -127,39 +309,87 @@
           <div class="divider-line"></div>
         </div>
       </div>
-      <div class="timeline">
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2018</span>
-            <h3>Pertemuan Pertama</h3>
-            <p>Kami bertemu di sebuah acara budaya dan langsung merasa ada ikatan yang istimewa. Percakapan malam itu menjadi awal dari sebuah perjalanan indah.</p>
+      <div class="journey" id="journey">
+        <span class="journey-ornament" aria-hidden="true"></span>
+        <div class="journey-viewport" id="journeyViewport" tabindex="0" role="region" aria-label="Perjalanan cinta, geser horizontal untuk menjelajahi">
+          <div class="journey-track" id="journeyTrack">
+            <span class="journey-line" aria-hidden="true"></span>
+
+            <article class="journey-stop">
+              <div class="journey-half journey-half--top">
+                <span class="journey-ghost journey-ghost--top" aria-hidden="true">2018</span>
+                <span class="journey-stem" aria-hidden="true"></span>
+              </div>
+              <div class="journey-node" aria-hidden="true"><span class="journey-dot"></span></div>
+              <div class="journey-half journey-half--bottom">
+                <span class="journey-stem" aria-hidden="true"></span>
+                <div class="journey-info">
+                  <span class="journey-date">2018</span>
+                  <h3 class="journey-title">Pertemuan Pertama</h3>
+                  <p class="journey-desc">Kami bertemu di sebuah acara budaya dan langsung merasa ada ikatan yang istimewa. Percakapan malam itu menjadi awal dari sebuah perjalanan indah.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-stop">
+              <div class="journey-half journey-half--top">
+                <div class="journey-info">
+                  <span class="journey-date">2020</span>
+                  <h3 class="journey-title">Memulai Hubungan</h3>
+                  <p class="journey-desc">Setelah dua tahun saling mengenal, kami memutuskan untuk melangkah ke jenjang yang lebih serius dan memulai hubungan yang penuh cinta.</p>
+                </div>
+                <span class="journey-stem" aria-hidden="true"></span>
+              </div>
+              <div class="journey-node" aria-hidden="true"><span class="journey-dot"></span></div>
+              <div class="journey-half journey-half--bottom">
+                <span class="journey-stem" aria-hidden="true"></span>
+                <figure class="journey-photo journey-photo--wide" aria-hidden="true">
+                  <span class="journey-motif"></span>
+                </figure>
+                <span class="journey-ghost journey-ghost--bottom" aria-hidden="true">2020</span>
+              </div>
+            </article>
+
+            <article class="journey-stop">
+              <div class="journey-half journey-half--top">
+                <span class="journey-ghost journey-ghost--top" aria-hidden="true">2026</span>
+                <span class="journey-stem" aria-hidden="true"></span>
+              </div>
+              <div class="journey-node" aria-hidden="true"><span class="journey-dot"></span></div>
+              <div class="journey-half journey-half--bottom">
+                <span class="journey-stem" aria-hidden="true"></span>
+                <div class="journey-info">
+                  <span class="journey-date">2026</span>
+                  <h3 class="journey-title">Bertunangan</h3>
+                  <p class="journey-desc">Di hadapan keluarga dan sahabat terdekat, kami bertunangan dalam sebuah acara yang penuh kehangatan dan kebahagiaan.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="journey-stop">
+              <div class="journey-half journey-half--top">
+                <div class="journey-info">
+                  <span class="journey-date">2027</span>
+                  <h3 class="journey-title">Pernikahan</h3>
+                  <p class="journey-desc">Akhirnya, kami akan bersatu dalam ikatan suci pernikahan. Doa dan restu dari Anda semua adalah hadiah terindah bagi kami.</p>
+                </div>
+                <span class="journey-stem" aria-hidden="true"></span>
+              </div>
+              <div class="journey-node" aria-hidden="true"><span class="journey-dot"></span></div>
+              <div class="journey-half journey-half--bottom">
+                <span class="journey-stem" aria-hidden="true"></span>
+                <span class="journey-ghost journey-ghost--bottom" aria-hidden="true">2027</span>
+              </div>
+            </article>
+
           </div>
         </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2020</span>
-            <h3>Memulai Hubungan</h3>
-            <p>Setelah dua tahun saling mengenal, kami memutuskan untuk melangkah ke jenjang yang lebih serius dan memulai hubungan yang penuh cinta.</p>
-          </div>
+        <div class="journey-controls">
+          <button type="button" class="journey-arrow" id="journeyPrev" aria-label="Momen sebelumnya"><i aria-hidden="true"></i></button>
+          <div class="journey-progress" aria-hidden="true"><span class="journey-progress-bar" id="journeyProgressBar"></span></div>
+          <button type="button" class="journey-arrow" id="journeyNext" aria-label="Momen berikutnya"><i aria-hidden="true"></i></button>
         </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2026</span>
-            <h3>Bertunangan</h3>
-            <p>Di hadapan keluarga dan sahabat terdekat, kami bertunangan dalam sebuah acara yang penuh kehangatan dan kebahagiaan.</p>
-          </div>
-        </div>
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <span class="timeline-date">2027</span>
-            <h3>Pernikahan</h3>
-            <p>Akhirnya, kami akan bersatu dalam ikatan suci pernikahan. Doa dan restu dari Anda semua adalah hadiah terindah bagi kami.</p>
-          </div>
-        </div>
+        <p class="journey-hint"><span class="journey-hint__swipe" aria-hidden="true"></span> Geser, seret, atau gunakan panah untuk menjelajahi perjalanan</p>
       </div>
     </div>
   </section>
@@ -259,37 +489,63 @@
           <div class="divider-line"></div>
         </div>
       </div>
-      <div class="gallery-grid">
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #8B4513, #3A1A0A);">
-            <i class="fas fa-camera"></i>
-          </div>
+      <div class="gallery-accordion reveal" id="galleryAccordion">
+        <div class="gallery-track" id="galleryTrack">
+          <button type="button" class="gallery-panel is-active" data-caption="Prewedding" aria-label="Foto Prewedding" aria-pressed="true">
+            <span class="gallery-panel__media" style="background: radial-gradient(70% 80% at 65% 30%, rgba(240, 214, 138, 0.45), transparent 60%), linear-gradient(135deg, #8B4513, #3A1A0A);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">01</span>
+              <span class="gallery-panel__title">Prewedding</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-panel" data-caption="Akad Nikah" aria-label="Foto Akad Nikah" aria-pressed="false">
+            <span class="gallery-panel__media" style="background: radial-gradient(65% 70% at 35% 25%, rgba(255, 248, 240, 0.4), transparent 58%), linear-gradient(135deg, #D4AF37, #8B5A16);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">02</span>
+              <span class="gallery-panel__title">Akad Nikah</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-panel" data-caption="Resepsi" aria-label="Foto Resepsi" aria-pressed="false">
+            <span class="gallery-panel__media" style="background: radial-gradient(75% 75% at 50% 20%, rgba(240, 214, 138, 0.35), transparent 60%), linear-gradient(160deg, #C47A3A, #4A2410);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">03</span>
+              <span class="gallery-panel__title">Resepsi</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-panel" data-caption="Tradisi" aria-label="Foto Tradisi" aria-pressed="false">
+            <span class="gallery-panel__media" style="background: radial-gradient(60% 75% at 70% 20%, rgba(212, 175, 55, 0.28), transparent 62%), linear-gradient(150deg, #6A4A2A, #20110A);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">04</span>
+              <span class="gallery-panel__title">Tradisi</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-panel" data-caption="Keluarga" aria-label="Foto Keluarga" aria-pressed="false">
+            <span class="gallery-panel__media" style="background: radial-gradient(65% 70% at 30% 30%, rgba(255, 248, 240, 0.45), transparent 60%), linear-gradient(140deg, #F0D68A, #9A6A20);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">05</span>
+              <span class="gallery-panel__title">Keluarga</span>
+            </span>
+          </button>
+          <button type="button" class="gallery-panel" data-caption="Kebersamaan" aria-label="Foto Kebersamaan" aria-pressed="false">
+            <span class="gallery-panel__media" style="background: radial-gradient(75% 80% at 50% 25%, rgba(196, 122, 58, 0.35), transparent 62%), linear-gradient(135deg, #3A1A0A, #120A06);" aria-hidden="true"></span>
+            <span class="gallery-panel__shade" aria-hidden="true"></span>
+            <span class="gallery-panel__content" aria-hidden="true">
+              <span class="gallery-panel__index">06</span>
+              <span class="gallery-panel__title">Kebersamaan</span>
+            </span>
+          </button>
         </div>
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #D4AF37, #B8860B);">
-            <i class="fas fa-camera"></i>
-          </div>
-        </div>
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #C47A3A, #8B4513);">
-            <i class="fas fa-camera"></i>
-          </div>
-        </div>
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #6A4A2A, #3A1A0A);">
-            <i class="fas fa-camera"></i>
-          </div>
-        </div>
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #F0D68A, #D4AF37);">
-            <i class="fas fa-camera"></i>
-          </div>
-        </div>
-        <div class="gallery-item reveal">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #3A1A0A, #2A1005);">
-            <i class="fas fa-camera"></i>
-          </div>
-        </div>
+        <button type="button" class="gallery-arrow gallery-arrow--left" aria-label="Foto sebelumnya" id="galleryPrev"><i aria-hidden="true"></i></button>
+        <button type="button" class="gallery-arrow gallery-arrow--right" aria-label="Foto berikutnya" id="galleryNext"><i aria-hidden="true"></i></button>
+        <p class="gallery-hint">
+          <span class="hint-desktop"><i class="fas fa-arrows-left-right"></i> Arahkan kursor untuk memilih &middot; klik foto untuk memperbesar</span>
+          <span class="hint-mobile"><i class="fas fa-hand-pointer"></i> Ketuk untuk memilih &middot; ketuk lagi untuk memperbesar</span>
+        </p>
       </div>
     </div>
   </section>
@@ -484,6 +740,6 @@
     </div>
   </div>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=15"></script>
 </body>
 </html>
