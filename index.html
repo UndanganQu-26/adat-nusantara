@@ -8,14 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Opening: Gunungan + panggung elemen Jawa untuk loader. Hero memakai foto wedding. -->
+  <!-- Hanya dua aset kritis yang di-preload: tirai Gunungan dan foto Hero.
+       Ornamen panggung Jawa dimuat di background dan fade-in sendiri saat siap. -->
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Pavilion Cutout.webp" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Dedaunan Kiri.webp" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Dedaunan Kanan.webp" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" />
-  <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Wayang Hero Puppet.webp" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/Foto%20Wedding%20%28Orang%29.webp" fetchpriority="high" />
   <script id="loader-boot">
     document.documentElement.classList.add('loader-lock');
@@ -31,7 +26,7 @@
     html.loader-lock .scroll-indicator { visibility: hidden !important; animation-play-state: paused !important; }
     #loader { position: fixed; inset: 0; z-index: 99999; background: transparent; }
   </style>
-  <link rel="stylesheet" href="css/style.css?v=25" />
+  <link rel="stylesheet" href="css/style.css?v=26" />
 </head>
 <body>
 
@@ -60,21 +55,21 @@
         <div class="hj-ground"></div>
         <!-- Joglo: latar arsitektur pendopo, satu-satunya focal point. -->
         <div class="hj-joglo">
-          <img src="assets/images/Ornate Javanese Pavilion Cutout.webp" alt="" width="1774" height="887" loading="eager" decoding="async" fetchpriority="high" />
+          <img data-src="assets/images/Ornate Javanese Pavilion Cutout.webp" alt="" width="1774" height="887" loading="eager" decoding="async" fetchpriority="low" />
         </div>
 
         <!-- Gunungan: ornamen samping panggung, berbeda fase dengan tirai pembuka. -->
         <div class="hj-gunung hj-gunung--left">
           <div class="hj-reveal">
             <div class="hj-gunung__sway">
-              <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+              <img data-src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
             </div>
           </div>
         </div>
         <div class="hj-gunung hj-gunung--right">
           <div class="hj-reveal">
             <div class="hj-gunung__sway">
-              <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+              <img data-src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
             </div>
           </div>
         </div>
@@ -83,14 +78,14 @@
         <div class="hj-janur hj-janur--left">
           <div class="hj-reveal">
             <div class="hj-sway">
-              <img src="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+              <img data-src="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="low" />
             </div>
           </div>
         </div>
         <div class="hj-janur hj-janur--right">
           <div class="hj-reveal">
             <div class="hj-sway">
-              <img src="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" />
+              <img data-src="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="low" />
             </div>
           </div>
         </div>
@@ -99,14 +94,14 @@
         <div class="hj-wayang hj-wayang--left">
           <div class="hj-reveal">
             <div class="hj-sway">
-              <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+              <img data-src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="low" />
             </div>
           </div>
         </div>
         <div class="hj-wayang hj-wayang--right">
           <div class="hj-reveal">
             <div class="hj-sway">
-              <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+              <img data-src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="low" />
             </div>
           </div>
         </div>
@@ -116,7 +111,7 @@
           <div class="hj-reveal">
             <div class="hj-dedaun__sway">
               <div class="hj-dedaun__leaf">
-                <img src="assets/images/Dedaunan Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+                <img data-src="assets/images/Dedaunan Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
               </div>
             </div>
           </div>
@@ -125,7 +120,7 @@
           <div class="hj-reveal">
             <div class="hj-dedaun__sway">
               <div class="hj-dedaun__leaf">
-                <img src="assets/images/Dedaunan Kanan.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+                <img data-src="assets/images/Dedaunan Kanan.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
               </div>
             </div>
           </div>
@@ -747,6 +742,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=18"></script>
+  <script src="js/script.js?v=21"></script>
 </body>
 </html>

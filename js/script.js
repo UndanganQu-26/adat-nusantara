@@ -3,11 +3,11 @@
   /* ========== LOADER — JAVANESE SCENE ========== */
   const loader = document.getElementById('loader');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Semua aset panggung menentukan kapan tirai boleh terbuka. Foto Hero dicek terpisah sebelum loader hilang. */
-  const gunungImages = loader ? Array.from(document.querySelectorAll('#loader img')) : [];
-  const heroImages = Array.from(document.querySelectorAll(
-    '.hero-photo img, .hj-joglo img, .hj-gunung img, .hj-janur img, .hj-wayang img, .hj-dedaun img'
-  ));
+  /* Hanya tirai Gunungan dan foto Hero yang menahan loader.
+     Ornamen panggung Jawa tidak memblokir; tiap gambar fade-in sendiri saat siap. */
+  const gunungImages = loader ? Array.from(document.querySelectorAll('#loader .ls-curtain img')) : [];
+  const heroImages = Array.from(document.querySelectorAll('.hero-photo img, #loader .ls-curtain img'));
+  const stageImages = loader ? Array.from(document.querySelectorAll('#loader .hero-javanese img')) : [];
   const ASSET_GUARD = 9000;
   let loaderDone = false;
   let holdTimer = 0;
@@ -40,7 +40,30 @@
     });
   }
 
-  /* Tirai hanya menunggu aset panggung. Gallery dan section bawah tidak ikut ditunggu. */
+  /* Ornamen muncul halus begitu file WebP-nya benar-benar siap dipakai. */
+  function markStageImage(img) {
+    const target = img.closest('.hj-reveal') || img.closest('.hj-joglo');
+    if (target) target.classList.add('is-loaded');
+  }
+
+  function prepareStageImage(img) {
+    /* Tidak memanggil decode() di sini: dekorasi tidak boleh merebut CPU/bandwidth
+       dari tirai Gunungan dan foto Hero yang menentukan kecepatan loader. */
+    img.addEventListener('load', () => markStageImage(img), { once: true });
+    img.addEventListener('error', () => markStageImage(img), { once: true });
+  }
+
+  function loadStageImages() {
+    /* Baru request 7 WebP dekorasi setelah aset kritis selesai. */
+    stageImages.forEach(img => {
+      const src = img.getAttribute('data-src');
+      if (src && !img.getAttribute('src')) img.setAttribute('src', src);
+    });
+  }
+
+  stageImages.forEach(prepareStageImage);
+
+  /* Tirai hanya menunggu dua panel Gunungan. Gallery dan section bawah tidak ikut ditunggu. */
   function imagesReady(images, limit) {
     if (!images.length) return Promise.resolve();
     const ready = Promise.all(images.map(imageReady));
@@ -66,6 +89,8 @@
 
   if (loader) {
     imagesReady(uniqueImages(gunungImages), ASSET_GUARD).then(() => {
+      /* Aset kritis sudah masuk jalur; sekarang dekorasi boleh mulai download. */
+      loadStageImages();
       loader.classList.add('assets-ready');
 
       if (reducedMotion) {
@@ -82,11 +107,11 @@
           document.body.classList.add('loader-reveal');
           zoomTimer = window.setTimeout(() => {
             document.body.classList.add('loader-zoom');
-          }, 5000);
+          }, 1600);
           /* Komposisi Hero sudah siap sebelum tirai benar-benar hilang. */
           hideTimer = window.setTimeout(() => {
             imagesReady(uniqueImages(heroImages), ASSET_GUARD).then(hideLoader);
-          }, 9600);
+          }, 4200);
         });
       }, 180);
     });
