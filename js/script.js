@@ -3,11 +3,12 @@
   /* ========== LOADER — JAVANESE SCENE ========== */
   const loader = document.getElementById('loader');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Gunungan menentukan kapan tirai boleh terbuka. Aset Hero dicek terpisah sebelum loader hilang. */
+  /* Semua aset panggung menentukan kapan tirai boleh terbuka. Foto Hero dicek terpisah sebelum loader hilang. */
   const gunungImages = loader ? Array.from(document.querySelectorAll('#loader img')) : [];
   const heroImages = Array.from(document.querySelectorAll(
-    '.hj-joglo img, .hj-gunung img, .hj-janur img, .hj-wayang img, .hj-dedaun img'
+    '.hero-photo img, .hj-joglo img, .hj-gunung img, .hj-janur img, .hj-wayang img, .hj-dedaun img'
   ));
+  const ASSET_GUARD = 9000;
   let loaderDone = false;
   let holdTimer = 0;
   let revealFrame = 0;
@@ -28,7 +29,18 @@
     });
   }
 
-  /* Tirai hanya menunggu Gunungan. Gallery dan section bawah tidak ikut ditunggu. */
+  /* URL yang sama dipakai berkali-kali (Gunungan, Wayang); decode cukup sekali. */
+  function uniqueImages(images) {
+    const seen = new Set();
+    return images.filter((img) => {
+      const src = img.currentSrc || img.src;
+      if (!src || seen.has(src)) return false;
+      seen.add(src);
+      return true;
+    });
+  }
+
+  /* Tirai hanya menunggu aset panggung. Gallery dan section bawah tidak ikut ditunggu. */
   function imagesReady(images, limit) {
     if (!images.length) return Promise.resolve();
     const ready = Promise.all(images.map(imageReady));
@@ -53,10 +65,14 @@
   }
 
   if (loader) {
-    imagesReady(gunungImages, reducedMotion ? 1200 : 2600).then(() => {
+    imagesReady(uniqueImages(gunungImages), ASSET_GUARD).then(() => {
+      loader.classList.add('assets-ready');
+
       if (reducedMotion) {
-        document.body.classList.add('loader-reveal', 'loader-zoom');
-        hideLoader();
+        imagesReady(uniqueImages(heroImages), ASSET_GUARD).then(() => {
+          document.body.classList.add('loader-reveal', 'loader-zoom');
+          hideLoader();
+        });
         return;
       }
 
@@ -69,7 +85,7 @@
           }, 5000);
           /* Komposisi Hero sudah siap sebelum tirai benar-benar hilang. */
           hideTimer = window.setTimeout(() => {
-            imagesReady(heroImages, 2200).then(hideLoader);
+            imagesReady(uniqueImages(heroImages), ASSET_GUARD).then(hideLoader);
           }, 9600);
         });
       }, 180);
