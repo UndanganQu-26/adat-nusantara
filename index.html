@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Opening scene: Gunungan diprioritaskan, disusul asset panggung Hero. -->
+  <!-- Opening: Gunungan + panggung elemen Jawa untuk loader. Hero memakai foto wedding. -->
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" fetchpriority="high" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Pavilion Cutout.webp" fetchpriority="high" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/Dedaunan Kiri.webp" />
@@ -16,6 +16,7 @@
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" />
   <link rel="preload" as="image" type="image/webp" href="assets/images/Ornate Javanese Wayang Hero Puppet.webp" />
+  <link rel="preload" as="image" type="image/webp" href="assets/images/Foto%20Wedding%20%28Orang%29.webp" fetchpriority="high" />
   <script id="loader-boot">
     document.documentElement.classList.add('loader-lock');
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -30,28 +31,140 @@
     html.loader-lock .scroll-indicator { visibility: hidden !important; animation-play-state: paused !important; }
     #loader { position: fixed; inset: 0; z-index: 99999; background: transparent; }
   </style>
-  <link rel="stylesheet" href="css/style.css?v=21" />
+  <link rel="stylesheet" href="css/style.css?v=24" />
 </head>
 <body>
 
-  <!-- JAVANESE SVG SPRITE -->
-  <svg class="jv-sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="jvGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#F8E9B8"/>
-        <stop offset=".45" stop-color="#D4AF37"/>
-        <stop offset="1" stop-color="#8B5E14"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="jv-bird" viewBox="0 0 40 20">
-      <path d="M2 12 Q10 2 20 11 Q30 2 38 12" fill="none" stroke="url(#jvGold)" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-  </svg>
-
   <!-- LOADER -->
   <div id="loader" aria-hidden="true">
+    <!-- JAVANESE SVG SPRITE (dipakai burung di panggung loader) -->
+    <svg class="jv-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="jvGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F8E9B8"/>
+          <stop offset=".45" stop-color="#D4AF37"/>
+          <stop offset="1" stop-color="#8B5E14"/>
+        </linearGradient>
+      </defs>
+
+      <symbol id="jv-bird" viewBox="0 0 40 20">
+        <path d="M2 12 Q10 2 20 11 Q30 2 38 12" fill="none" stroke="url(#jvGold)" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+    </svg>
+
     <div class="ls-stage">
+      <!-- Panggung elemen Jawa hanya hidup di loading screen; Hero tetap foto wedding. -->
+      <div class="hero-javanese" aria-hidden="true">
+        <div class="hj-batik"></div>
+        <div class="hj-sun"></div>
+        <div class="hj-ground"></div>
+        <!-- Joglo: latar arsitektur pendopo, satu-satunya focal point. -->
+        <div class="hj-joglo">
+          <img src="assets/images/Ornate Javanese Pavilion Cutout.webp" alt="" width="1774" height="887" loading="eager" decoding="async" fetchpriority="high" />
+        </div>
+
+        <!-- Gunungan: ornamen samping panggung, berbeda fase dengan tirai pembuka. -->
+        <div class="hj-gunung hj-gunung--left">
+          <div class="hj-reveal">
+            <div class="hj-gunung__sway">
+              <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+            </div>
+          </div>
+        </div>
+        <div class="hj-gunung hj-gunung--right">
+          <div class="hj-reveal">
+            <div class="hj-gunung__sway">
+              <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Janur: dua file berbeda, masing-masing sesuai sisi. Tidak ada mirrored asset. -->
+        <div class="hj-janur hj-janur--left">
+          <div class="hj-reveal">
+            <div class="hj-sway">
+              <img src="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+        <div class="hj-janur hj-janur--right">
+          <div class="hj-reveal">
+            <div class="hj-sway">
+              <img src="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Wayang: foreground menghadap ke tengah panggung. -->
+        <div class="hj-wayang hj-wayang--left">
+          <div class="hj-reveal">
+            <div class="hj-sway">
+              <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+        <div class="hj-wayang hj-wayang--right">
+          <div class="hj-reveal">
+            <div class="hj-sway">
+              <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedaunan asli sebagai bingkai panggung: wrapper luar = ranting, wrapper dalam = daun. -->
+        <div class="hj-dedaun hj-dedaun--left">
+          <div class="hj-reveal">
+            <div class="hj-dedaun__sway">
+              <div class="hj-dedaun__leaf">
+                <img src="assets/images/Dedaunan Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hj-dedaun hj-dedaun--right">
+          <div class="hj-reveal">
+            <div class="hj-dedaun__sway">
+              <div class="hj-dedaun__leaf">
+                <img src="assets/images/Dedaunan Kanan.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hj-birds">
+          <span class="hj-bird" style="--y:17%;--s:34px;--d:24s;--dl:-4s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+          <span class="hj-bird" style="--y:23%;--s:23px;--d:29s;--dl:-15s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+          <span class="hj-bird" style="--y:13%;--s:18px;--d:33s;--dl:-24s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
+        </div>
+        <div class="hj-fireflies">
+          <i style="--x:12%;--y:62%;--s:3px;--d:5.4s;--dl:-1.2s;--dx:14px;--dy:-18px"></i>
+          <i style="--x:24%;--y:48%;--s:2px;--d:6.2s;--dl:-3.4s;--dx:-10px;--dy:12px"></i>
+          <i style="--x:36%;--y:72%;--s:2.5px;--d:4.9s;--dl:-.6s;--dx:12px;--dy:-14px"></i>
+          <i style="--x:64%;--y:58%;--s:2px;--d:5.8s;--dl:-2.2s;--dx:-12px;--dy:-16px"></i>
+          <i style="--x:76%;--y:74%;--s:3px;--d:6.5s;--dl:-4.1s;--dx:10px;--dy:14px"></i>
+          <i style="--x:88%;--y:52%;--s:2px;--d:5.2s;--dl:-1.8s;--dx:-14px;--dy:10px"></i>
+        </div>
+        <div class="hj-dust">
+          <i style="--x:9%;--s:3px;--d:15s;--dl:-3s;--dx:5vw;--rz:220deg"></i>
+          <i style="--x:23%;--s:2px;--d:18s;--dl:-8s;--dx:-3vw;--rz:-180deg"></i>
+          <i style="--x:37%;--s:4px;--d:13s;--dl:-5s;--dx:4vw;--rz:260deg"></i>
+          <i style="--x:52%;--s:2px;--d:17s;--dl:-11s;--dx:-5vw;--rz:-240deg"></i>
+          <i style="--x:67%;--s:3px;--d:14s;--dl:-2s;--dx:3vw;--rz:200deg"></i>
+          <i style="--x:82%;--s:2px;--d:19s;--dl:-9s;--dx:-4vw;--rz:-260deg"></i>
+          <i style="--x:93%;--s:3px;--d:16s;--dl:-6s;--dx:5vw;--rz:240deg"></i>
+        </div>
+        <div class="hj-motifs">
+          <i style="--x:20%;--y:34%;--s:9px;--d:7s;--dl:-2s"></i>
+          <i style="--x:78%;--y:30%;--s:7px;--d:8s;--dl:-5s"></i>
+          <i style="--x:68%;--y:64%;--s:6px;--d:6.5s;--dl:-1s"></i>
+          <i style="--x:30%;--y:72%;--s:8px;--d:7.5s;--dl:-4s"></i>
+        </div>
+        <div class="hj-corner hj-corner--tl"></div>
+        <div class="hj-corner hj-corner--tr"></div>
+        <div class="hj-corner hj-corner--bl"></div>
+        <div class="hj-corner hj-corner--br"></div>
+      </div>
+
       <!-- Dua Gunungan sebagai tirai adat yang menyilang menutup panggung -->
       <div class="ls-curtain ls-curtain--left">
         <div class="ls-curtain__lean">
@@ -109,119 +222,13 @@
         </div>
       </div>
     </div>
+    <!-- Background Hero sekarang foto wedding; ornamen Jawa bergoyang hanya di loading screen. -->
+    <div class="hero-photo" aria-hidden="true">
+      <img src="assets/images/Foto%20Wedding%20%28Orang%29.webp" alt="" width="1078" height="1459" loading="eager" decoding="async" fetchpriority="high" />
+    </div>
     <div class="petals-container" id="petals"></div>
     <div class="hero-pattern"></div>
     <div class="hero-overlay"></div>
-    <div class="hero-javanese" aria-hidden="true">
-      <div class="hj-batik"></div>
-      <div class="hj-sun"></div>
-      <div class="hj-ground"></div>
-      <!-- Joglo: latar arsitektur pendopo, satu-satunya focal point. -->
-      <div class="hj-joglo">
-        <img src="assets/images/Ornate Javanese Pavilion Cutout.webp" alt="" width="1774" height="887" loading="eager" decoding="async" fetchpriority="high" />
-      </div>
-
-      <!-- Gunungan: ornamen samping panggung, berbeda fase dengan tirai pembuka. -->
-      <div class="hj-gunung hj-gunung--left">
-        <div class="hj-reveal">
-          <div class="hj-gunung__sway">
-            <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
-          </div>
-        </div>
-      </div>
-      <div class="hj-gunung hj-gunung--right">
-        <div class="hj-reveal">
-          <div class="hj-gunung__sway">
-            <img src="assets/images/Ornate Javanese Gunungan Wayang Panel.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Janur: dua file berbeda, masing-masing sesuai sisi. Tidak ada mirrored asset. -->
-      <div class="hj-janur hj-janur--left">
-        <div class="hj-reveal">
-          <div class="hj-sway">
-            <img src="assets/images/Ornate Balinese Penjor Offering Ornament Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
-          </div>
-        </div>
-      </div>
-      <div class="hj-janur hj-janur--right">
-        <div class="hj-reveal">
-          <div class="hj-sway">
-            <img src="assets/images/Ornate Balinese Penjor Decoration Kanan.webp" alt="" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Wayang: foreground menghadap ke tengah panggung. -->
-      <div class="hj-wayang hj-wayang--left">
-        <div class="hj-reveal">
-          <div class="hj-sway">
-            <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
-          </div>
-        </div>
-      </div>
-      <div class="hj-wayang hj-wayang--right">
-        <div class="hj-reveal">
-          <div class="hj-sway">
-            <img src="assets/images/Ornate Javanese Wayang Hero Puppet.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" fetchpriority="high" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Dedaunan asli sebagai bingkai panggung: wrapper luar = ranting, wrapper dalam = daun. -->
-      <div class="hj-dedaun hj-dedaun--left">
-        <div class="hj-reveal">
-          <div class="hj-dedaun__sway">
-            <div class="hj-dedaun__leaf">
-              <img src="assets/images/Dedaunan Kiri.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hj-dedaun hj-dedaun--right">
-        <div class="hj-reveal">
-          <div class="hj-dedaun__sway">
-            <div class="hj-dedaun__leaf">
-              <img src="assets/images/Dedaunan Kanan.webp" alt="" width="1024" height="1536" loading="eager" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hj-birds">
-        <span class="hj-bird" style="--y:17%;--s:34px;--d:24s;--dl:-4s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
-        <span class="hj-bird" style="--y:23%;--s:23px;--d:29s;--dl:-15s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
-        <span class="hj-bird" style="--y:13%;--s:18px;--d:33s;--dl:-24s"><svg viewBox="0 0 40 20"><use href="#jv-bird"></use></svg></span>
-      </div>
-      <div class="hj-fireflies">
-        <i style="--x:12%;--y:62%;--s:3px;--d:5.4s;--dl:-1.2s;--dx:14px;--dy:-18px"></i>
-        <i style="--x:24%;--y:48%;--s:2px;--d:6.2s;--dl:-3.4s;--dx:-10px;--dy:12px"></i>
-        <i style="--x:36%;--y:72%;--s:2.5px;--d:4.9s;--dl:-.6s;--dx:12px;--dy:-14px"></i>
-        <i style="--x:64%;--y:58%;--s:2px;--d:5.8s;--dl:-2.2s;--dx:-12px;--dy:-16px"></i>
-        <i style="--x:76%;--y:74%;--s:3px;--d:6.5s;--dl:-4.1s;--dx:10px;--dy:14px"></i>
-        <i style="--x:88%;--y:52%;--s:2px;--d:5.2s;--dl:-1.8s;--dx:-14px;--dy:10px"></i>
-      </div>
-      <div class="hj-dust">
-        <i style="--x:9%;--s:3px;--d:15s;--dl:-3s;--dx:5vw;--rz:220deg"></i>
-        <i style="--x:23%;--s:2px;--d:18s;--dl:-8s;--dx:-3vw;--rz:-180deg"></i>
-        <i style="--x:37%;--s:4px;--d:13s;--dl:-5s;--dx:4vw;--rz:260deg"></i>
-        <i style="--x:52%;--s:2px;--d:17s;--dl:-11s;--dx:-5vw;--rz:-240deg"></i>
-        <i style="--x:67%;--s:3px;--d:14s;--dl:-2s;--dx:3vw;--rz:200deg"></i>
-        <i style="--x:82%;--s:2px;--d:19s;--dl:-9s;--dx:-4vw;--rz:-260deg"></i>
-        <i style="--x:93%;--s:3px;--d:16s;--dl:-6s;--dx:5vw;--rz:240deg"></i>
-      </div>
-      <div class="hj-motifs">
-        <i style="--x:20%;--y:34%;--s:9px;--d:7s;--dl:-2s"></i>
-        <i style="--x:78%;--y:30%;--s:7px;--d:8s;--dl:-5s"></i>
-        <i style="--x:68%;--y:64%;--s:6px;--d:6.5s;--dl:-1s"></i>
-        <i style="--x:30%;--y:72%;--s:8px;--d:7.5s;--dl:-4s"></i>
-      </div>
-      <div class="hj-corner hj-corner--tl"></div>
-      <div class="hj-corner hj-corner--tr"></div>
-      <div class="hj-corner hj-corner--bl"></div>
-      <div class="hj-corner hj-corner--br"></div>
-    </div>
 
     <div class="hero-content">
       <div class="hero-kicker">The Wedding Of</div>
@@ -740,6 +747,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=15"></script>
+  <script src="js/script.js?v=18"></script>
 </body>
 </html>

@@ -252,6 +252,31 @@ img {
   pointer-events: none;
 }
 
+/* Hero sekarang memakai foto wedding sebagai latar utama, tanpa panggung animasi. */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #2a1005;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 1.15s ease 0.1s;
+}
+
+/* Foto hanya mulai masuk saat loader selesai, bukan saat loading. */
+body.loader-done .hero-photo { opacity: 1; }
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: saturate(0.96) contrast(1.02);
+}
+
 .hero-pattern {
   position: absolute;
   inset: 0;
@@ -272,8 +297,18 @@ img {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(12, 5, 2, 0.38) 0%, rgba(12, 5, 2, 0.58) 48%, rgba(8, 3, 1, 0.82) 100%),
+    linear-gradient(180deg, rgba(12, 5, 2, 0.42) 0%, rgba(12, 5, 2, 0.18) 38%, rgba(12, 5, 2, 0.72) 100%);
   z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .hero-photo img { object-position: center center; }
+}
+
+@media (max-width: 420px) {
+  .hero-photo img { object-position: 48% center; }
 }
 
 .hero-content {
@@ -1988,9 +2023,12 @@ body {
   cursor: default;
   isolation: isolate;
   background: transparent;
+  transition: opacity 0.85s ease;
 }
 
+/* Panggung loader ikut memudar bersamaan dengan foto Hero yang masuk. */
 #loader.hidden {
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -2314,6 +2352,8 @@ body.loader-zoom .ls-date {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #loader,
+  .hero-photo,
   #loader *,
   #loader *::before,
   #loader *::after {
@@ -2341,6 +2381,9 @@ body.loader-zoom .ls-date {
   pointer-events: none;
   transform-origin: 50% 52%;
 }
+
+/* Panggung ini kini hanya dipakai di loader, di belakang tirai Gunungan. */
+#loader .hero-javanese { z-index: 1; }
 
 /* Zoom sinematik sebelum tajuk loader muncul, lalu kembali ke komposisi akhir. */
 body.loader-zoom .hero-javanese {
