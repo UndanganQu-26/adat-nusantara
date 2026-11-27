@@ -2392,15 +2392,14 @@ body.loader-zoom .ls-date {
 /* Panggung ini kini hanya dipakai di loader, di belakang tirai Gunungan. */
 #loader .hero-javanese { z-index: 1; }
 
-/* Zoom sinematik sebelum tajuk loader muncul, lalu kembali ke komposisi akhir. */
+/* Zoom sinematik sebelum tajuk loader muncul, lalu tetap di komposisi zoom-in. */
 body.loader-zoom .hero-javanese {
   animation: hjSceneZoom 2.4s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
 
 @keyframes hjSceneZoom {
   0% { transform: scale(1); }
-  46% { transform: scale(1.055); }
-  100% { transform: scale(1); }
+  46%, 100% { transform: scale(1.055); }
 }
 
 .hj-batik {
